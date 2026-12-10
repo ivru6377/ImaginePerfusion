@@ -3,5 +3,5 @@ __pycache__
 *.xlsx 
 .vscode*
 ImaginePerfusion.code-workspace
-/working_data/dicom/*
-/working_data/nifti/*
+working_data/dicom/*
+working_data/nifti/*
