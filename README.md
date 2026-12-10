@@ -40,3 +40,19 @@ python3 core.py
 1.3.2 **Supervised** will ask for the mask and the AIF supervision. Right now is the recommended way to use this tool.
 1.3.3 **Display Perfusión Maps** Is intended for just previously created maps.
 
+**Supervised pipeline**
+
+1. First set the mask.
+Program will propose a mask
+![proposed mask](./mask.png)
+
+2. Another pop up will como up with an editable mask 
+![manual mask](./maskedit.png)
+
+3. Close both for continue
+
+4. Time density curve is presented for bolus start manual correction if necesary (close for continue)
+
+5. Window for selecting AIF pops-up, please be generouse with rectangle size. If gamma-variable is not really fitting you can modify determine_aif.py (This step need further verification if someone is willing to help i would apreciate it)
+
+6. maps are displayed

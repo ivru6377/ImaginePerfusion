@@ -4,7 +4,7 @@ from utils.user_options import get_pipeline_options
 #IMAGE_TYPE = 'mrp'                      # Either 'mrp' or 'ctp'. NOTE: CTP implementation is based in iodine contrast scans, MRP on gadolinium contrast DSC scans.
 #SCAN_INTERVAL = 1                       # Time between two 3D consecutive volumes in seconds
 ECHO_TIME = 0.03                        # Echo time in seconds (only for MRP)
-MOTION_CORRECTION = False                       # If True, performs motion correction on the 4D perfusion data before processing
+MOTION_CORRECTION = True                       # If True, performs motion correction on the 4D perfusion data before processing
 #--------------------------------------------------------------------------
  
 config = get_pipeline_options()
