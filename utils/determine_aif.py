@@ -53,7 +53,7 @@ def fit_gamma_variate(time_index, curve, sigma=None):
         - properties (nd.array): 1D array containing the optimized parameters [t0, alpha, beta, amplitude] for the fitted gamma variate function
     """
     # bounds to in which to search: [t0_min, alpha_min, beta_min, amplitude_min], [t0_max, alpha_max, beta_max, amplitude_max]
-    properties, _ = curve_fit(gamma_variate, time_index, curve, bounds=([3, 0.1, 0.1, 1], [30, 8, 8, np.max(curve)*2]), sigma=sigma)
+    properties, _ = curve_fit(gamma_variate, time_index, curve, bounds=([0, 0.1, 0.1, 0], [20, 8, 8, np.max(curve)*2]), sigma=sigma)
     return properties
 
 

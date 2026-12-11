@@ -55,4 +55,5 @@ Program will propose a mask
 
 5. Window for selecting AIF pops-up, please be generouse with rectangle size. If gamma-variable is not really fitting you can modify determine_aif.py (This step need further verification if someone is willing to help i would apreciate it)
 
-6. maps are displayed
+6. maps are displayed if checked option on start
+![maps display](./maps.png)

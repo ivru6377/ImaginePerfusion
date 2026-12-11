@@ -4,7 +4,7 @@ from core import *
 from config import *
 from viewers.view_multiple_maps import *
 from viewers.histograma import histogram_viewer
-
+from pathlib import Path
 """
 This main script loops over all patients in a perfusion imaging dataset.
 For each patient, it generates perfusion maps (CBF, CBV, MTT, TTP, TMAX) from the raw 4D perfusion data.
@@ -30,16 +30,17 @@ for root, dirs, files in os.walk(r"working_data/nifti"):
 
         # Define paths to input files
         dir_path = os.path.join(root, dir)
-        perf_path = next(f for f in glob.glob(os.path.join(dir_path, "*.nii.gz")) if "brain_mask" not in os.path.basename(f))
-        if not perf_path:
+        perf_path = next(Path(dir_path).glob("*.nii.gz"), None)
+        if perf_path is None or not perf_path.exists():
             print("Check the directory structure. No .nii.gz file found in the directory.")
-            continue
+            break
         print(f"Perfusion data path: {perf_path}")
+        
         mask_path = os.path.join(dir_path, "brain_mask.nii.gz") 
-        print(f"Brain mask path: {mask_path}")
-
+        
         if not os.path.exists(mask_path):
             mask_path=None
+        print(f"Brain mask path: {mask_path}")
         
         if GENERATE_PERFUSION_MAPS:
             core(perf_path, mask_path)
